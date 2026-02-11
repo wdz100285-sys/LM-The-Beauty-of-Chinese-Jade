@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LM: The Beauty of Chinese Jade</title>
+  <meta name="description" content="LM: The Beauty of Chinese Jade — a minimalist luxury flagship experience for LUMING. Clean, spacious, and sophisticated with Chinese red accents and subtle gold highlights." />
+  <!-- Typography: luxury serif + clean sans -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    /* ---------------------------------
+       Minimalist Luxury Palette
+    ---------------------------------- */
+    :root {
+      /* Core neutrals */
+      --white: #FFFFFF;
+      --ink: #121212;
+      --muted: #6A6A6A;
+
+      /* Chinese red accents (choose one or mix subtly) */
+      --red: #9D2235; /* deep Chinese red */
+      --red-alt: #AA2B25;
+
+      /* Gold (use sparingly) */
+      --gold: #D4AF37;
+      --gold-soft: #E6C068;
+
+      /* Surfaces and lines */
+      --line: #EAEAEA;
+      --panel: #FAFAFA;
+
+      --radius: 16px;
+      --maxw: 1200px;
+    }
+
+    /* ---------------------------------
+       Base reset + layout
+    ---------------------------------- */
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      background: var(--white);
+      color: var(--ink);
+      font-family: Poppins, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    h1, h2, h3 {
+      font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+      font-weight: 600;
+      line-height: 1.2;
+      margin: 0 0 10px;
+      color: var(--ink);
+      letter-spacing: .3px;
+    }
+    h1 { font-size: clamp(2.4rem, 5vw, 4.2rem); }
+    h2 { font-size: clamp(1.8rem, 3.2vw, 2.6rem); }
+    h3 { font-size: clamp(1.2rem, 2vw, 1.6rem); }
+    p { margin: 0 0 14px; }
+    section { padding: 96px 24px; }
+    .wrap { max-width: var(--maxw); margin: 0 auto; }
+
+    /* ---------------------------------
+       Header / Navigation (clean + airy)
+    ---------------------------------- */
+    header {
+      position: sticky; top: 0; z-index: 1000;
+      background: rgba(255,255,255,0.9);
+      backdrop-filter: saturate(1.2) blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav {
+      display: grid; grid-template-columns: 200px 1fr auto;
+      align-items: center; gap: 20px;
+      max-width: var(--maxw); margin: 0 auto; padding: 16px 24px;
+    }
+    .brand {
+      display: flex; align-items: baseline; gap: 12px;
+    }
+    .brand .mark {
+      width: 42px; height: 42px; border-radius: 50%;
+      /* restrained gold highlight used only here */
+      background: conic-gradient(from 120deg, #fff 0%, #fff 15%, var(--gold-soft) 35%, var(--gold) 50%, #fff 75%, #fff 100%);
+      border: 2px solid var(--gold);
+      box-shadow: inset 0 0 10px rgba(212,175,55,0.25);
+    }
+    .brand .name {
+      font-family: "Playfair Display", serif;
+      font-weight: 700; letter-spacing: 1px;
+      color: var(--ink);
+    }
+
+    nav ul { display: flex; flex-wrap: wrap; gap: 28px; list-style: none; margin: 0; padding: 0; }
+    nav a {
+      color: var(--ink);
+      text-decoration: none;
+      padding-bottom: 6px;
+      position: relative;
+    }
+    /* elegant underline animation in Chinese red */
+    nav a::after {
+      content: ""; position: absolute; left: 0; bottom: 0; height: 2px; width: 0%;
+      background: var(--red);
+      transition: width .25s ease;
+    }
+    nav a:hover::after { width: 100%; }
+
+    .actions { display: flex; gap: 12px; }
+    .btn {
+      border: 1px solid var(--red);
+      color: var(--red);
+      background: transparent;
+      padding: 10px 16px; border-radius: 999px;
+      cursor: pointer;
+      transition: color .25s ease, background .25s ease, transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+    }
+    .btn:hover {
+      background: var(--red);
+      color: var(--white);
+      transform: translateY(-2px);
+      /* single subtle gold halo only on hover for preciousness */
+      box-shadow: 0 14px 28px rgba(212,175,55,0.18);
+      border-color: var(--red);
+    }
+    .ghost {
+      border-color: var(--ink);
+      color: var(--ink);
+    }
+    .ghost:hover { background: var(--ink); color: var(--white); }
+
+    /* Mobile nav */
+    .hamburger { display: none; border: 1px solid var(--line); padding: 8px 12px; border-radius: 999px; background: var(--panel); }
+    @media (max-width: 900px) { nav { display: none; } .hamburger { display: inline-block; } }
+    .mobile-menu { display: none; background: var(--white); border-top: 1px solid var(--line); }
+    .mobile-menu.open { display: block; }
+    .mobile-menu ul { list-style: none; margin: 0; padding: 16px 24px; }
+    .mobile-menu a { display: block; padding: 12px 0; color: var(--ink); border-bottom: 1px dashed var(--line); text-decoration: none; }
+
+    /* ---------------------------------
+       Hero — pristine, spacious
+    ---------------------------------- */
+    .hero {
+      padding: 140px 24px 120px;
+      background: var(--white);
+    }
+    .hero .wrap {
+      display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 40px; align-items: center;
+    }
+    @media (max-width: 900px) { .hero .wrap { grid-template-columns: 1fr; } }
+
+    .hero h1 {
+      color: var(--red);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .tagline { color: var(--muted); max-width: 680px; }
+    .cta-row { display: flex; gap: 12px; margin-top: 26px; flex-wrap: wrap; }
+
+    /* Artframe for images: museum-like mount with gentle shadow */
+    .artframe {
+      position: relative; border-radius: var(--radius); overflow: hidden;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      box-shadow: 0 18px 40px rgba(0,0,0,0.06);
+      transition: transform .6s cubic-bezier(.2,.6,.2,1), box-shadow .6s cubic-bezier(.2,.6,.2,1), border-color .6s;
+    }
+    .artframe:hover {
+      transform: scale(1.05);
+      box-shadow: 0 30px 80px rgba(212,175,55,0.12);
+      border-color: rgba(212,175,55,0.55); /* gold used sparingly for hover highlight */
+    }
+    .artmedia { display: block; width: 100%; height: auto; }
+
+    /* ---------------------------------
+       Reveal on scroll
+    ---------------------------------- */
+    .reveal { opacity: 0; transform: translateY(16px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.in-view { opacity: 1; transform: translateY(0); }
+
+    /* ---------------------------------
+       Content cards
+    ---------------------------------- */
+    .grid-2 { display: grid; gap: 30px; grid-template-columns: 1fr 1fr; }
+    @media (max-width: 900px) { .grid-2 { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--panel); border: 1px solid var(--line);
+      border-radius: var(--radius); padding: 28px;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.06);
+    }
+    .marker {
+      display: inline-block; padding: 4px 10px; border-radius: 999px;
+      border: 1px solid var(--line); color: var(--red); font-size: .85rem; letter-spacing: .4px;
+      background: #fff;
+      margin-bottom: 8px;
+    }
+
+    /* ---------------------------------
+       Collections (elegant grid)
+    ---------------------------------- */
+    .filters { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+    .filter-btn {
+      border: 1px solid var(--line); background: #fff; color: var(--ink);
+      padding: 8px 12px; border-radius: 999px; cursor: pointer;
+      transition: background .25s ease, color .25s ease, border-color .25s ease;
+    }
+    .filter-btn:hover { border-color: var(--red); }
+    .filter-btn.active { background: var(--red); color: var(--white); border-color: var(--red); }
+
+    .collection-grid { display: grid; gap: 32px; grid-template-columns: repeat(3, 1fr); }
+    @media (max-width: 1100px) { .collection-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 700px) { .collection-grid { grid-template-columns: 1fr; } }
+
+    .product-card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.06);
+      transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+    }
+    .product-card:hover { transform: translateY(-3px); box-shadow: 0 26px 60px rgba(0,0,0,0.08); border-color: var(--line); }
+    .product-media { padding: 0; }
+    .product-info { padding: 18px 22px 24px; }
+    .product-info h3 { margin-bottom: 6px; color: var(--ink); }
+    .badge { font-size: .85rem; color: var(--muted); }
+    .hidden { display: none !important; }
+
+    /* ---------------------------------
+       Modal (clean dialog)
+    ---------------------------------- */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.35);
+      display: none; align-items: center; justify-content: center; z-index: 2000;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: min(820px, calc(100% - 40px));
+      background: var(--white);
+      border: 1px solid var(--line); border-radius: 18px;
+      box-shadow: 0 40px 120px rgba(0,0,0,0.2);
+      overflow: hidden;
+    }
+    .modal header { background: #fff; border-bottom: 1px solid var(--line); position: relative; }
+    .modal h3 { margin: 0; padding: 18px 22px; color: var(--red); }
+    .modal .content, .modal .media { padding: 18px 22px; }
+    .close-x {
+      position: absolute; right: 12px; top: 10px;
+      border: none; background: transparent; color: var(--ink); font-size: 24px; cursor: pointer;
+      transition: color .25s ease;
+    }
+    .close-x:hover { color: var(--red); }
+
+    /* ---------------------------------
+       Founder / Slogan
+    ---------------------------------- */
+    .founder { display: grid; grid-template-columns: 420px 1fr; gap: 30px; align-items: start; }
+    @media (max-width: 900px) { .founder { grid-template-columns: 1fr; } }
+    .slogan {
+  font-family: "Playfair Display", serif;
+  font-size: 1.15rem;
+  border-left: 3px solid var(--red);
+  padding-left: 12px; margin-top: 10px;
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+  gap: 8px; /* 行间距 */
+}
+
+.slogan .line {
+  display: block;
+  line-height: 1.4;
+}
+    .type {
+      border-right: 2px solid var(--red);
+      white-space: nowrap; overflow: hidden;
+      animation: typing 5s steps(40, end), blink .85s step-end infinite alternate;
+      width: 0;
+    }
+    @keyframes typing { to { width: 100%; } }
+    @keyframes blink { 50% { border-color: transparent; } }
+
+    /* ---------------------------------
+       Vision / Quote block
+    ---------------------------------- */
+    .quote {
+      font-family: "Playfair Display", serif;
+      font-size: 1.1rem;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.05);
+    }
+
+    /* ---------------------------------
+       Contact form
+    ---------------------------------- */
+    form { display: grid; gap: 12px; grid-template-columns: 1fr 1fr; }
+    form .full { grid-column: 1 / -1; }
+    label { font-size: .9rem; color: var(--muted); }
+    input, textarea {
+      width: 100%; padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #fff; color: var(--ink);
+      outline: none;
+      transition: border-color .2s ease, box-shadow .2s ease;
+    }
+    input:focus, textarea:focus {
+      border-color: var(--red);
+      box-shadow: 0 0 0 4px rgba(157,34,53,0.12);
+    }
+    .submit {
+      justify-self: start;
+      border: 1px solid var(--red);
+      background: transparent; color: var(--red);
+      padding: 10px 16px; border-radius: 999px; cursor: pointer;
+      transition: background .25s ease, color .25s ease, box-shadow .25s ease;
+    }
+    .submit:hover { background: var(--red); color: var(--white); box-shadow: 0 14px 28px rgba(212,175,55,0.15); }
+
+    /* ---------------------------------
+       Footer / Back to top
+    ---------------------------------- */
+    footer {
+      padding: 36px 24px; text-align: center; color: var(--muted);
+      border-top: 1px solid var(--line);
+    }
+    .top {
+      position: fixed; right: 18px; bottom: 18px;
+      width: 46px; height: 46px; border-radius: 50%;
+      border: 1px solid var(--line); background: #fff;
+      display: grid; place-items: center; cursor: pointer;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.1);
+      color: var(--ink);
+      transition: border-color .25s ease, box-shadow .25s ease;
+    }
+    .top:hover { border-color: var(--red); box-shadow: 0 18px 40px rgba(212,175,55,0.12); }
+
+    /* ---------------------------------
+       Reduce motion preference
+    ---------------------------------- */
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header role="banner">
+    <div class="nav" aria-label="Main Navigation">
+      <div class="brand">
+        <div class="mark" aria-hidden="true"></div>
+        <div class="name">LM • LUMING</div>
+      </div>
+
+      <nav aria-label="Desktop Navigation">
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#story">Story</a></li>
+          <li><a href="#collections">Collections</a></li>
+          <li><a href="#founder">Founder</a></li>
+          <li><a href="#vision">Vision</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="actions">
+        <button class="btn" onclick="document.querySelector('#collections').scrollIntoView({behavior:'smooth'})">Shop the Edit</button>
+        <button class="btn ghost hamburger" id="menuToggle" aria-expanded="false" aria-controls="mobileMenu">Menu ☰</button>
+      </div>
+    </div>
+    <div id="mobileMenu" class="mobile-menu" role="dialog" aria-label="Mobile Menu">
+      <ul>
+        <li><a href="#home" onclick="closeMenu()">Home</a></li>
+        <li><a href="#story" onclick="closeMenu()">Story</a></li>
+        <li><a href="#collections" onclick="closeMenu()">Collections</a></li>
+        <li><a href="#founder" onclick="closeMenu()">Founder</a></li>
+        <li><a href="#vision" onclick="closeMenu()">Vision</a></li>
+        <li><a href="#contact" onclick="closeMenu()">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section id="home" class="hero">
+    <div class="wrap">
+      <div>
+        <h1 class="reveal">LM: The Beauty of Chinese Jade</h1>
+        <p class="tagline reveal">A digital flagship for Hetian jade. Clean lines, generous space, and an editorial calm let each piece speak. Chinese red accents guide the eye; delicate gold highlights celebrate moments of interaction.</p>
+        <div class="cta-row reveal">
+          <button class="btn" onclick="document.querySelector('#contact').scrollIntoView({behavior:'smooth'})">Private Viewing</button>
+          <button class="btn ghost" onclick="document.querySelector('#story').scrollIntoView({behavior:'smooth'})">Discover Our Story</button>
+        </div>
+      </div>
+
+      <!-- Hero "image" (replace with your photograph) -->
+      <figure class="artframe reveal" aria-label="Hero artwork — stylized jade disc">
+       <img class="artmedia" src="Front page.jpg" alt="LUMING Jade Collection" loading="lazy">
+          <defs>
+            <radialGradient id="softStone" cx="50%" cy="48%" r="46%">
+              <stop offset="0%" stop-color="#FFFFFF"/>
+              <stop offset="40%" stop-color="#F7F5EF"/>
+              <stop offset="100%" stop-color="#EDE9DF"/>
+            </radialGradient>
+          </defs>
+          <rect width="1200" height="900" fill="#FFFFFF"/>
+          <circle cx="600" cy="420" r="240" fill="url(#softStone)" stroke="#9D2235" stroke-width="8" />
+          <!-- restrained gold accent ring -->
+          <circle cx="600" cy="420" r="90" fill="none" stroke="#D4AF37" stroke-width="3" opacity=".35"/>
+        </svg>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Story -->
+  <section id="story">
+    <div class="wrap">
+      <div class="grid-2">
+        <div class="card reveal">
+          <span class="marker">Brand Positioning</span>
+          <h2>LUMING</h2>
+          <p>A high-end Hetian jade jewelry brand that blends Eastern traditional culture with modern aesthetic expression.</p>
+          <div style="height:12px"></div>
+          <span class="marker">Brand Profile</span>
+          <p>Guided by founder SASA’s belief that “what is national is universal,” LUMING draws from five thousand years of Chinese symbolic patterns, selects premium Hetian jade, and reinterprets it through contemporary design and exquisite craftsmanship—revealing the infinite possibilities of Eastern jewelry.</p>
+        </div>
+
+        <div class="card reveal">
+          <span class="marker">Origin and Ethos</span>
+          <h3>From The Book of Songs</h3>
+          <p>The name “Luming” originates from The Book of Songs: “The deer call to one another, feeding on the wild grasses.” Inspired by the spirit of the deer, the purity of Hetian jade, and the art of hospitality, LUMING creates heirloom pieces that carry cultural depth and humanistic spirit.</p>
+          <div style="height:12px"></div>
+          <span class="marker">Spirituality and Elegance</span>
+          <p>LUMING jewelry seeks inner grace over flash. Designs flow with the lightness of the deer, endowing the wearer with ethereal charm and tranquil strength.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Collections -->
+  <section id="collections">
+    <div class="wrap">
+      <h2 class="reveal" style="color: var(--red);">Collections</h2>
+      <div class="filters reveal" role="group" aria-label="Filter collections">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="heritage">Heritage</button>
+        <button class="filter-btn" data-filter="contemporary">Contemporary</button>
+        <button class="filter-btn" data-filter="spiritual">Spiritual</button>
+      </div>
+
+      <div class="collection-grid">
+        <!-- Product 1: “Pure Heart” Gourd Collection-->
+        <article class="product-card reveal" data-cat="heritage contemporary">
+          <figure class="artframe product-media" aria-label="“Pure Heart” Gourd Collection">
+             <img class="artmedia" src="Suxin 葫芦.jpg" alt="“Pure Heart” Gourd Collection" loading="lazy">
+              <defs>
+                <radialGradient id="jadeIvory" cx="50%" cy="52%" r="44%">
+                  <stop offset="0%" stop-color="#FFFFFF"/>
+                  <stop offset="50%" stop-color="#F7F5EF"/>
+                  <stop offset="100%" stop-color="#EDE9DF"/>
+                </radialGradient>
+                <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#E6C068"/>
+                  <stop offset="100%" stop-color="#D4AF37"/>
+                </linearGradient>
+              </defs>
+              <rect width="1200" height="900" fill="#fff"/>
+              <!-- jade disc -->
+              <circle cx="600" cy="440" r="220" fill="url(#jadeIvory)" stroke="#9D2235" stroke-width="6"/>
+              <!-- crescent clasp (Chinese red) -->
+              <g>
+                <circle cx="780" cy="360" r="80" fill="#9D2235"/>
+                <circle cx="800" cy="360" r="80" fill="#fff"/>
+                <mask id="cresCut">
+                  <rect width="1200" height="900" fill="white"/>
+                  <circle cx="816" cy="360" r="70" fill="black"/>
+                </mask>
+                <circle cx="780" cy="360" r="80" fill="#9D2235" mask="url(#cresCut)"/>
+              </g>
+              <!-- subtle gold points -->
+              <circle cx="830" cy="400" r="6" fill="url(#goldGrad)" />
+            </svg>
+          </figure>
+          <div class="product-info">
+            <h3>“Pure Heart” Gourd Collection</h3>
+            <div class="badge">Form and Ambience</div>
+            <p>Inspired by the ancient gourd vessel, its rounded curves diffuse Eastern elegance. It carries the wish for “fortune and prosperity” while revealing serene simplicity.</p>
+            <div style="display:flex; gap:10px; margin-top:10px;">
+              <button class="btn" data-open="#modal-buckle">View Details</button>
+              <button class="btn ghost" onclick="filterTo('heritage')">Show Heritage</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Product 2: Three No's Guanyin Series -->
+        <article class="product-card reveal" data-cat="spiritual heritage">
+          <figure class="artframe product-media" aria-label="Three No's Guanyin Series">
+            <img class="artmedia" src="Guanyin Image.jpg" alt="Three No's Guanyin Series" loading="lazy">
+              <defs>
+                <radialGradient id="jadeWhite" cx="50%" cy="50%" r="44%">
+                  <stop offset="0%" stop-color="#FFFFFF"/>
+                  <stop offset="50%" stop-color="#F7F5EF"/>
+                  <stop offset="100%" stop-color="#EDE9DF"/>
+                </radialGradient>
+              </defs>
+              <rect width="1200" height="900" fill="#fff"/>
+              <!-- pendants (minimal circles with red marks) -->
+              <circle cx="400" cy="480" r="120" fill="url(#jadeWhite)" stroke="#9D2235" stroke-width="5"/>
+              <rect x="350" y="470" width="100" height="16" rx="8" fill="#9D2235"/>
+              <circle cx="600" cy="520" r="120" fill="url(#jadeWhite)" stroke="#9D2235" stroke-width="5"/>
+              <rect x="550" y="510" width="100" height="16" rx="8" fill="#9D2235"/>
+              <circle cx="800" cy="480" r="120" fill="url(#jadeWhite)" stroke="#9D2235" stroke-width="5"/>
+              <rect x="750" y="470" width="100" height="16" rx="8" fill="#9D2235"/>
+            </svg>
+          </figure>
+          <div class="product-info">
+            <h3>"Three No's" Guanyin Series</h3>
+            <div class="badge">See No Evil • Hear No Evil • Speak No Evil</div>
+            <p>A contemplative series translating moral wisdom into wearable forms—quiet, balanced, and deeply symbolic.</p>
+            <div style="display:flex; gap:10px; margin-top:10px;">
+              <button class="btn" data-open="#modal-guanyin">View Details</button>
+              <button class="btn ghost" onclick="filterTo('spiritual')">Show Spiritual</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Product 3: Contemporary Deer Linework -->
+        <article class="product-card reveal" data-cat="contemporary">
+          <figure class="artframe product-media" aria-label="Ink-Wash Landscape Series (Inspired by Blue-and-White Porcelain)">
+            <img class="artmedia" src="INK FLOUTING.jpg" alt="Ink-Wash Landscape Series (Inspired by Blue-and-White Porcelain)" loading="lazy">
+              <rect width="1200" height="900" fill="#fff"/>
+              <path d="M240 600c120-90 200-130 270-260 36-70 160-90 210-45 34 34 42 85 46 146 10 70 48 146 120 186"
+                    stroke="#9D2235" stroke-width="10" fill="none" stroke-linecap="round" />
+              <rect x="180" y="400" width="840" height="280" rx="40" fill="none" stroke="#EAEAEA" stroke-width="3"/>
+              <!-- soft gold dot to mark center of gravity -->
+              <circle cx="600" cy="540" r="6" fill="#D4AF37"/>
+            </svg>
+          </figure>
+          <div class="product-info">
+            <h3>Landscape Design Collection</h3>
+            <div class="badge">Contemporary</div>
+            <p>Inspired by classical Chinese landscapes, this collection reinterprets mountains and rivers as minimalist jade forms, capturing the essence of nature's tranquility.</p>
+            <div style="display:flex; gap:10px; margin-top:10px;">
+              <button class="btn" data-open="#modal-deer">View Details</button>
+              <button class="btn ghost" onclick="filterTo('contemporary')">Show Contemporary</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Founder -->
+  <section id="founder">
+    <div class="wrap">
+      <h2 class="reveal" style="color: var(--red);">Founder SASA — A Gen‑Z Jade Explorer</h2>
+      <div class="founder">
+        <figure class="artframe reveal" aria-label="Founder SASA">
+           <img class="artmedia" src="Founder Image.jpg" alt="Founder SASA" loading="lazy">
+            <rect width="900" height="900" fill="#fff"/>
+            <!-- elegant abstract portrait silhouette -->
+            <path d="M240 660c160-120 240-160 280-320 12-48 60-90 110-90 48 0 90 24 120 72 32 52 42 125 50 180 16 112 92 180 140 214"
+                  stroke="#9D2235" stroke-width="10" fill="none" stroke-linecap="round"/>
+            <circle cx="300" cy="360" r="18" fill="#D4AF37"/>
+          </svg>
+        </figure>
+
+        <div class="card reveal">
+          <p>At the forefront of fashion trends, yet rooted in the source of Eastern aesthetics. With a rich inner world and boundless inspiration, she is devoted to turning every passion into a wearable Eastern story.</p>
+          <div style="height:12px"></div>
+          <span class="marker">Slogan</span>
+          <p class="slogan">
+  <span class="line">Jade has no fixed form, I have no fixed appearance.</span>
+  <span class="line">Spirit ever‑changing, the soul of jade forever flowing.</span>
+  <span class="line">See yourself in jade—enter the void together, transform into all forms together.</span>
+</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Vision -->
+  <section id="vision">
+    <div class="wrap">
+      <h2 class="reveal">Brand Vision</h2>
+      <div class="quote reveal">
+        LUMING aims to build an aesthetic system that connects tradition and modernity. We go beyond crafting jewelry—we are committed to inheriting a contemporary lifestyle as gentle and nurturing as jade. With the deer as our spirit, jade as our form, and the customer as our honor, we invite the world, through LUMING, to discover an Eastern cultural brand with soul, character, and warmth.
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <div class="wrap">
+      <h2 class="reveal" style="color: var(--red);">Private Viewing • Contact Us</h2>
+      <div class="card reveal">
+        <form id="contactForm" novalidate aria-label="Contact form">
+          <div class="full">
+            <label for="name">Full Name</label>
+            <input id="name" name="name" type="text" placeholder="Your name" required />
+          </div>
+          <div>
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" placeholder="name@example.com" required />
+          </div>
+          <div>
+            <label for="phone">Phone (optional)</label>
+            <input id="phone" name="phone" type="tel" placeholder="+1 555 123 4567" />
+          </div>
+          <div class="full">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="4" placeholder="Tell us your preferences…"></textarea>
+          </div>
+          <button class="submit" type="submit">Send Request</button>
+          <div class="badge" id="formStatus" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    © LUMING • Minimalist luxury in Chinese red with sparing gold highlights.
+  </footer>
+
+  <!-- Back to Top -->
+  <button class="top" aria-label="Back to top" onclick="window.scrollTo({top:0, behavior:'smooth'})">↑</button>
+
+  <!-- Modals -->
+  <div class="modal-backdrop" id="modal-buckle" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-label="Wire-brushed Gold and Diamond Star-Moon Buckle">
+      <header><h3>Wire-brushed Gold and Diamond Star-Moon Buckle</h3><button class="close-x" aria-label="Close">×</button></header>
+      <div class="media">
+        <p class="badge">Material and Craftsmanship</p>
+        <p>Selected Russian Bashan mutton-fat white jade—glossy as moonlight, smooth as a spring stream—flawless in quality to embody pure simplicity. The 18K gold wire-brushed setting is adorned with a crescent diamond clasp; matte gold knots embrace scattered diamonds like starlight, adding subtle luxury.</p>
+      </div>
+      <div class="content">
+        <p>Inspired by the ancient gourd vessel, its rounded curves diffuse Eastern elegance and carry the wish for “fortune and prosperity,” while revealing serene beauty.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="modal-guanyin" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-label="Three No's Guanyin Series">
+      <header><h3>"Three No's" Guanyin Series</h3><button class="close-x" aria-label="Close">×</button></header>
+      <div class="media">
+        <p class="badge">Concept</p>
+        <p>See No Evil, Hear No Evil, Speak No Evil—three virtues translated into calm, contemporary pendants. Hetian jade’s soft sheen meets minimal gold accents, inviting mindfulness throughout the day.</p>
+      </div>
+      <div class="content">
+        <p>Each piece rests smoothly against the skin and carries gentle symbolism from classical thought into modern life.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="modal-deer" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-label="Landscape Design Collection">
+      <header><h3>Landscape Design Collection</h3><button class="close-x" aria-label="Close">×</button></header>
+      <div class="media">
+        <p class="badge">Design Notes</p>
+        <p>Line-art evokes the elegance of the deer—LUMING’s spirit—drawn in Chinese red on a pristine canvas. Balanced proportions suit both casual and formal styling.</p>
+      </div>
+      <div class="content">
+        <p>A contemporary statement that keeps heritage close, with refined curves and calm tones that pair easily with layered looks.</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Mobile menu
+    const menuToggle = document.getElementById('menuToggle');
+    const mobileMenu = document.getElementById('mobileMenu');
+    function closeMenu() {
+      mobileMenu.classList.remove('open');
+      menuToggle?.setAttribute('aria-expanded', 'false');
+    }
+    menuToggle?.addEventListener('click', () => {
+      const open = mobileMenu.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+
+    // Reveal on scroll for polish
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in-view'); });
+    }, {threshold: 0.12});
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+    // Filters (minimal UI)
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('.product-card');
+    function filterTo(category) {
+      filterButtons.forEach(b => b.classList.toggle('active', b.dataset.filter === category));
+      cards.forEach(card => {
+        if (category === 'all') { card.classList.remove('hidden'); return; }
+        const cats = (card.getAttribute('data-cat') || '').split(' ');
+        card.classList.toggle('hidden', !cats.includes(category));
+      });
+    }
+    filterButtons.forEach(btn => btn.addEventListener('click', () => filterTo(btn.dataset.filter)));
+
+    // Modals
+    function openModal(id) {
+      const m = document.querySelector(id);
+      if (!m) return;
+      m.classList.add('open');
+      m.querySelector('.close-x')?.focus();
+      document.body.style.overflow = 'hidden';
+    }
+    function closeModal(el) {
+      el.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+    document.querySelectorAll('[data-open]').forEach(b => {
+      b.addEventListener('click', () => openModal(b.getAttribute('data-open')));
+    });
+    document.querySelectorAll('.modal-backdrop').forEach(backdrop => {
+      backdrop.addEventListener('click', (e) => {
+        if (e.target === backdrop || e.target.classList.contains('close-x')) closeModal(backdrop);
+      });
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') document.querySelectorAll('.modal-backdrop.open').forEach(closeModal);
+    });
+
+    // Contact form mock submit
+    const form = document.getElementById('contactForm');
+    const statusEl = document.getElementById('formStatus');
+    form?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(form).entries());
+      if (!data.name || !data.email || !/^\S+@\S+\.\S+$/.test(data.email)) {
+        statusEl.textContent = "Please provide a valid name and email.";
+        statusEl.style.color = "#AA2B25";
+        return;
+      }
+      const submissions = JSON.parse(localStorage.getItem('luming_requests') || '[]');
+      submissions.push({...data, date: new Date().toISOString()});
+      localStorage.setItem('luming_requests', JSON.stringify(submissions));
+      form.reset();
+      statusEl.textContent = "Request sent. We will reach out shortly.";
+      statusEl.style.color = "green";
+    });
+  </script>
+</body>
+</html>
